@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Decks & Kings - Ajedrez Modificado</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<base target="_blank">
+</head>
+<body>
+
+    <!-- ==================== PANTALLA 1: BIENVENIDA ==================== -->
+    <section id="pantalla-bienvenida" class="pantalla activa">
+        <div class="bienvenida-container">
+            <div class="logo-area">
+                <div class="crown-icon">🧃</div>
+                <h1 class="game-title">Decks <span class="amp">and</span> Kings</h1>
+                <p class="game-subtitle">Un Ajedrez algo diferente</p>
+            </div>
+
+            <div class="intro-card">
+                <h2>Como empezar a jugar ?</h2>
+                <div class="rules-grid">
+                    <div class="rule-item">
+                        <span class="rule-icon">👑</span>
+                        <h3>Elige tu Rey</h3>
+                        <p>Cada uno de los <strong>20 Reyes</strong>Para empezar deberas elegir un rey que tiene habilidades únicas que se activan en situaciones especificas elige bien pues cada rey tiene ventajas y desventajas al tener un número específico de <strong>slots de cartas</strong> (de 1 a 3).</p>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">🃏</span>
+                        <h3>Roba Cartas</h3>
+                        <p>Durante la partida, roba cartas de un <strong>mazo aleatorio</strong> de 64 poderes, en cada turno podras robar una carta y descartar una existente o usar la habilidad de dicha carta , solo una accion antes o despues de algun movimiento</p>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">🍋</span>
+                        <h3>Activa Poderes</h3>
+                        <p>Antes o despues de realizar un movimiento podras robar una carta , si no tienes espacios deberas descartar alguna , estas son pasivas, se quedan dando efecto en tu mano o activas , usos limitados y se descartan solas, usalas sabiamente.</p>
+                    </div>
+                    <div class="rule-item">
+                        <span class="rule-icon">🖼️</span>
+                        <h3>En Resumen</h3>
+
+                        <p><strong>Ambos jugadores deben tener un celular personal con la pagina abierta, Tu turno acaba cuando mueves una pieza y haces click al contador de turnos en la mesa principal, en tu turno puedes robar una carta o usar una habilidad de carta que ya tengas , las pasivas se dejan alli mientras haga su efecto, Tienes slots limitados y en tu turno puedes eescartar alguna carta y robar otra, cualquier tarjeta de casilla aleatoria se debe usar el respectivo botton, el juego acaba cuando el rey rival este en jaque mate.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bienvenida-botones">
+                <button id="btn-jugar" class="btn-principal">
+                    <span class="btn-text">Listo?</span>
+                    <span class="btn-shine"></span>
+                </button>
+                <button id="btn-album" class="btn-secundario">
+                    <span class="btn-text">📖 Almanaque de Cartas</span>
+                </button>
+            </div>
+
+            <footer class="bienvenida-footer">
+                <p>Creado por el Jhoel , diviertete viejo</p>
+            </footer>
+        </div>
+    </section>
+
+    <!-- ==================== PANTALLA 1.5: ALMANAQUE DE CARTAS ==================== -->
+    <section id="pantalla-album" class="pantalla">
+        <header class="album-header">
+            <button id="btn-volver-album" class="btn-volver">← Ya sales ?</button>
+            <h2>Almanaque de Cartas</h2>
+            <p class="header-sub">64 poderes por descubrir. Toca una carta para ver sus detalles, y si se que no estan balanceadas</p>
+        </header>
+
+        <div class="album-filtros">
+            <button class="album-filtro-btn activo" data-filtro="todos">Todas</button>
+            <button class="album-filtro-btn" data-filtro="Activa">Activas</button>
+            <button class="album-filtro-btn" data-filtro="Pasiva">Pasivas</button>
+        </div>
+
+        <div id="album-grid" class="album-grid">
+            <!-- Se llena dinámicamente con JS -->
+        </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: SELECCIÓN DE REY ==================== -->
+    <section id="pantalla-seleccion-rey" class="pantalla">
+        <header class="seleccion-header">
+            <button id="btn-volver-bienvenida" class="btn-volver">← Volver</button>
+            <h2>Selecciona tu Rey</h2>
+            <p class="header-sub">Lee bien lo que hace cada uno , esto podria decidir el rumbo de la partida</p>
+        </header>
+
+        <div class="filtros-reyes">
+            <button class="filtro-btn activo" data-filtro="todos">Todos</button>
+            <button class="filtro-btn" data-filtro="1">1 Slot</button>
+            <button class="filtro-btn" data-filtro="2">2 Slots</button>
+            <button class="filtro-btn" data-filtro="3">3 Slots</button>
+        </div>
+
+        <div id="grid-reyes" class="grid-reyes">
+            <!-- Se llena dinámicamente con JS -->
+        </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3: MESA DE JUEGO ==================== -->
+    <section id="pantalla-mesa" class="pantalla">
+        <div class="mesa-bg-overlay"></div>
+
+        <header class="mesa-header">
+            <button id="btn-volver-seleccion" class="btn-volver">← Cambiar Rey</button>
+
+            <div class="rey-info-mini">
+                <h3 id="mini-rey-nombre">Tablero Principal</h3>
+            </div>
+
+            <div class="turno-counter" id="turno-counter" title="Toca al terminar tu movimiento">
+                <span class="turno-label">TURNO</span>
+                <span class="turno-numero" id="turno-numero">1</span>
+                <span class="turno-hint">▶</span>
+            </div>
+        </header>
+
+        <main class="mesa-main">
+            <!-- Panel de Slots -->
+            <div class="panel-slots">
+                <div class="panel-header">
+                    <h3>Slots de cartas</h3>
+                    <span id="slots-disponibles" class="slots-counter">0/0 libres</span>
+                </div>
+
+                <div id="slots-container" class="slots-container">
+                    <!-- Slots generados dinámicamente -->
+                </div>
+
+                <button id="btn-robar-carta" class="btn-robar" disabled>
+                    <span class="btn-robar-icon">🎴</span>
+                    <span class="btn-robar-text">Robar Carta</span>
+                </button>
+
+                <div id="mensaje-mesa" class="mensaje-mesa"></div>
+
+                <!-- Generador de Casilla Aleatoria -->
+                <div class="casilla-aleatoria-box">
+                    <h4>🎲 Casilla Aleatoria</h4>
+                    <p class="casilla-desc">Para cartas que afectan casillas al azar</p>
+                    <button id="btn-casilla-aleatoria" class="btn-casilla">Generar Casilla</button>
+                    <div id="casilla-resultado" class="casilla-resultado">--</div>
+                </div>
+            </div>
+
+            <!-- Panel de Información -->
+            <div class="panel-info">
+                <div class="info-rey-card">
+                    <div class="info-rey-img-wrap">
+                        <img id="info-rey-img" src="" alt="Rey">
+                        <div class="info-rey-placeholder">👑</div>
+                    </div>
+                    <div class="info-rey-detalles">
+                        <h3 id="info-rey-nombre">Rey</h3>
+                        <p id="info-rey-habilidad" class="info-habilidad"></p>
+                        <p id="info-rey-flavor" class="info-flavor"></p>
+                    </div>
+                </div>
+
+                <div class="estadisticas">
+                    <h4>📊 Estadísticas de la partida</h4>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-valor" id="stat-cartas-robadas">0</span>
+                            <span class="stat-label">Robadas</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-valor" id="stat-poderes-usados">0</span>
+                            <span class="stat-label">Usados</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-valor" id="stat-cartas-descartadas">0</span>
+                            <span class="stat-label">Descartes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="log-partida">
+                    <h4>📝 Registro de la partida</h4>
+                    <div id="log-container" class="log-container">
+                        <p class="log-vacio">La partida esta por iniciar</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- ==================== MODAL CARTA ESTILO POKÉMON ==================== -->
+    <div id="modal-carta" class="modal-overlay">
+        <div class="carta-pokemon">
+            <button id="btn-cerrar-modal" class="btn-cerrar-modal">&times;</button>
+
+            <div class="carta-marco">
+                <div class="carta-pk-header">
+                    <h3 id="modal-nombre" class="carta-pk-nombre">Nombre</h3>
+                    <span id="modal-tipo" class="carta-pk-tipo">Activa</span>
+                </div>
+                <div class="modal-rey-banner">
+                    <div class="modal-rey-img-wrap">
+                        <img id="modal-rey-img" src="" alt="Rey" onerror="this.style.display='none'; this.parentNode.querySelector('.modal-rey-placeholder').style.display='flex';">
+                        <div class="modal-rey-placeholder" style="display:none;">🧃</div>
+                    </div>
+                    <div class="modal-rey-texto">
+                        <span id="modal-rey-nombre" class="modal-rey-nombre">Rey</span>
+                        <span id="modal-rey-slots" class="modal-rey-slots">0 Slots</span>
+                    </div>
+                </div>
+
+                <div class="carta-pk-imagen-box" id="modal-imagen-box">
+                    <div class="carta-pk-imagen-bg"></div>
+                    <img id="modal-img" src="" alt="Carta" class="carta-pk-img">
+                    <div class="carta-pk-img-placeholder">🃏</div>
+                    <span id="modal-origen" class="carta-pk-origen"></span>
+                </div>
+
+                <div class="carta-pk-info-bar">
+                    <span class="carta-pk-usos" id="modal-usos-text">Usos: 3/3</span>
+                    <span class="carta-pk-rareza">★ ★ ★</span>
+                </div>
+
+                <div class="carta-pk-efecto-box">
+                    <p id="modal-efecto" class="carta-pk-efecto"></p>
+                </div>
+
+                <div class="carta-pk-flavor-box">
+                    <p id="modal-flavor" class="carta-pk-flavor"></p>
+                </div>
+
+                <div class="carta-pk-footer">
+                    <button id="btn-equipar-carta" class="btn-equipar-pk">Equipar Carta ?</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
